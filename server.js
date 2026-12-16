@@ -1,0 +1,9 @@
+import "dotenv/config";
+import express from "express";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+const app=express(),root=path.dirname(fileURLToPath(import.meta.url));
+app.use(express.json({limit:"20mb"}));app.use(express.static(root));
+app.get("/api/status",(_q,s)=>s.json({configured:!!process.env.OPENAI_API_KEY,model:process.env.OPENAI_MODEL||"gpt-6.2-sol"}));
+app.post("/api/chat",async(req,res)=>{try{if(!process.env.OPENAI_API_KEY)return res.status(503).json({error:"کلید API در فایل .env تنظیم نشده است."});const msgs=Array.isArray(req.body?.messages)?req.body.messages.slice(-16):[];if(!msgs.length)return res.status(400).json({error:"پیام خالی است."});const input=msgs.map(m=>{let content=[];if(m.text)content.push({type:"input_text",text:String(m.text).slice(0,25000)});for(const im of(m.images||[]).slice(0,3))if(typeof im==="string"&&im.startsWith("data:image/"))content.push({type:"input_image",image_url:im});return{role:m.role==="assistant"?"assistant":"user",content}});const r=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{Authorization:`Bearer ${process.env.OPENAI_API_KEY}`,"Content-Type":"application/json"},body:JSON.stringify({model:process.env.OPENAI_MODEL||"gpt-6.2-sol",instructions:"You are NEXORA, a helpful, precise multilingual assistant. Reply in the user's language.",input,max_output_tokens:2000})});const d=await r.json();if(!r.ok)return res.status(r.status).json({error:d?.error?.message||"خطای سرویس مدل."});const answer=(d.output||[]).filter(x=>x.type==="message").flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join("\n");res.json({answer:answer||"پاسخی دریافت نشد."})}catch(e){console.error(e);res.status(500).json({error:"خطای داخلی سرور."})}});
+const port=Number(process.env.PORT||3000);app.listen(port,()=>console.log(`NEXORA Pro: http://localhost:${port}`));
