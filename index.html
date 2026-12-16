@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b12"><meta name="description" content="NEXORA؛ فضای هوشمند برای گفتگو، خلق، یادگیری و ساختن.">
+<title>NEXORA — فراتر از یک دستیار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<div class="app-shell" id="appShell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-row"><div class="brand-mark"><span>N</span><i></i></div><div class="brand-copy"><b>NEXORA</b><small>INTELLIGENCE STUDIO</small></div><button class="icon-btn sidebar-close" id="sidebarClose" aria-label="بستن منو">×</button></div>
+    <button class="new-chat-btn" id="newChat"><span class="plus">＋</span><span>گفت‌وگوی تازه</span><kbd>⌘ K</kbd></button>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <button class="nav-item active" data-view="chat"><span class="nav-icon">◈</span> گفتگو <span class="nav-tail">⌁</span></button>
+      <button class="nav-item" data-view="discover"><span class="nav-icon">✧</span> کشف ابزارها <span class="nav-badge">جدید</span></button>
+      <button class="nav-item" data-view="library"><span class="nav-icon">▤</span> کتابخانه من</button>
+      <button class="nav-item" data-view="prompts"><span class="nav-icon">⌘</span> استودیوی پرامپت</button>
+    </nav>
+    <div class="side-section-head"><span>گفتگوهای اخیر</span><button id="clearHistory" title="پاک کردن تاریخچه">···</button></div>
+    <div class="history-list" id="historyList"><div class="history-empty">هنوز گفتگویی نداری</div></div>
+    <div class="sidebar-bottom">
+      <div class="upgrade-card"><div class="upgrade-glow"></div><div class="upgrade-icon">✦</div><b>ایده‌هایت را بزرگ‌تر کن</b><p>فضای شخصی تو برای ساختن چیزهای تازه.</p><button id="exploreUpgrade">بیشتر بدان <span>←</span></button></div>
+      <button class="profile-row" id="profileButton"><div class="profile-avatar">ن</div><div class="profile-meta"><b>فضای شخصی</b><small>نسخه وب NEXORA</small></div><span class="profile-more">···</span></button>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-right"><button class="icon-btn mobile-menu" id="mobileMenu" aria-label="منو">☰</button><div class="crumb"><span class="crumb-dot"></span><span id="viewTitle">دستیار هوشمند</span></div><span class="model-pill"><span class="pulse-dot"></span>NEXORA Assistant <span class="chevron">⌄</span></span></div>
+      <div class="topbar-left"><span class="connection-label" id="connectionLabel">در حال بررسی اتصال…</span><button class="icon-btn" id="installApp" title="نصب NEXORA" hidden>↓</button><button class="icon-btn" id="searchOpen" title="جستجو">⌕</button><button class="icon-btn" id="themeToggle" title="تغییر پوسته">◐</button><button class="icon-btn" id="settingsOpen" title="تنظیمات">⚙</button></div>
+    </header>
+    <section class="content-scroll" id="contentScroll">
+      <section class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-orbit"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core-logo">N<span>✦</span></div><i class="orbit-star star-one">✧</i><i class="orbit-star star-two">·</i></div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> یک فضای تازه برای فکرهای بزرگ <span class="eyebrow-line"></span></div>
+        <h1>فکر کن، خلق کن،<br><span class="gradient-text">فراتر برو.</span></h1>
+        <p class="welcome-desc">از یک سؤال ساده تا یک پروژه بزرگ؛ NEXORA همراه توست تا ایده‌ها را به نتیجه تبدیل کنی.</p>
+        <div class="suggestion-grid">
+          <button class="suggestion-card" data-prompt="برای من یک برنامه یادگیری زبان انگلیسی ۳۰ روزه طراحی کن؛ روزبه‌روز، با تمرین و منابع پیشنهادی."><span class="suggestion-symbol purple">✧</span><span><b>یادگیری هوشمند</b><small>برنامه‌ریزی و رشد مهارت‌ها</small></span><i>↗</i></button>
+          <button class="suggestion-card" data-prompt="این ایده را به یک طرح کسب‌وکار عملی تبدیل کن و بازار هدف، مدل درآمد، هزینه‌ها و مراحل اجرا را توضیح بده."><span class="suggestion-symbol cyan">◈</span><span><b>ساخت کسب‌وکار</b><small>ایده را به برنامه اجرایی تبدیل کن</small></span><i>↗</i></button>
+          <button class="suggestion-card" data-prompt="یک وب‌سایت مدرن و واکنش‌گرا برایم طراحی کن و کد کامل HTML و CSS و JavaScript را بده."><span class="suggestion-symbol orange">⌘</span><span><b>کدنویسی و ساخت</b><small>از ایده تا محصول دیجیتال</small></span><i>↗</i></button>
+          <button class="suggestion-card" data-prompt="برای موضوعی که می‌گویم یک متن حرفه‌ای، روان و اثرگذار بنویس و چند عنوان جذاب پیشنهاد بده."><span class="suggestion-symbol pink">✎</span><span><b>نوشتن خلاق</b><small>محتوا، داستان و ارتباط مؤثر</small></span><i>↗</i></button>
+        </div>
+        <div class="welcome-foot"><span>✦ ساخته‌شده برای کنجکاوی تو</span><span>فارسی · چندرسانه‌ای · همیشه آماده</span></div>
+      </section>
+      <section class="chat-view hidden" id="chatView"><div class="chat-messages" id="chatMessages"></div><div class="scroll-anchor" id="scrollAnchor"></div></section>
+      <section class="tool-view hidden" id="discoverView"><div class="page-intro"><span class="eyebrow">NEXORA TOOLKIT</span><h2>ابزارهایی برای <span class="gradient-text">حرکت بعدی تو</span></h2><p>یک نقطه شروع انتخاب کن و ایده‌ات را جلو ببر.</p></div><div class="tool-grid">
+        <button class="tool-card" data-prompt="نقش یک مشاور کسب‌وکار باتجربه را داشته باش. برای ایده من یک بوم مدل کسب‌وکار و نقشه راه ۹۰ روزه بساز."><span class="tool-art art-violet">↗</span><b>طراح کسب‌وکار</b><small>مدل درآمد و نقشه راه</small><i>شروع کن ←</i></button>
+        <button class="tool-card" data-prompt="مثل یک مدرس حرفه‌ای عمل کن. موضوعی که می‌گویم را از پایه تا پیشرفته با مثال و تمرین به من یاد بده."><span class="tool-art art-blue">▤</span><b>مربی یادگیری</b><small>یادگیری مرحله‌به‌مرحله</small><i>شروع کن ←</i></button>
+        <button class="tool-card" data-prompt="برای شبکه اجتماعی من ۱۰ ایده محتوایی تازه، با قلاب شروع، کپشن و پیشنهاد تصویر طراحی کن."><span class="tool-art art-pink">✧</span><b>استودیوی محتوا</b><small>ایده، کپشن و تقویم محتوا</small><i>شروع کن ←</i></button>
+        <button class="tool-card" data-prompt="کد یا خطایی که می‌فرستم را بررسی کن، علت را توضیح بده و نسخه اصلاح‌شده و قابل اجرا ارائه کن."><span class="tool-art art-cyan">{ }</span><b>همراه برنامه‌نویس</b><small>کدنویسی و رفع اشکال</small><i>شروع کن ←</i></button>
+        <button class="tool-card" data-prompt="برای هدفی که می‌گویم یک برنامه عملی ۴ هفته‌ای بساز؛ هر هفته هدف، کارهای روزانه و معیار سنجش داشته باشد."><span class="tool-art art-orange">◎</span><b>برنامه‌ریز شخصی</b><small>هدف‌گذاری و مدیریت زمان</small><i>شروع کن ←</i></button>
+        <button class="tool-card" data-prompt="متن زیر را تحلیل کن، نکات کلیدی را استخراج کن و یک خلاصه دقیق و ساختاریافته به فارسی بده."><span class="tool-art art-green">⌕</span><b>تحلیل‌گر متن</b><small>خلاصه‌سازی و استخراج نکات</small><i>شروع کن ←</i></button>
+      </div></section>
+      <section class="tool-view hidden" id="libraryView"><div class="page-intro"><span class="eyebrow">YOUR WORKSPACE</span><h2>کتابخانه <span class="gradient-text">شخصی تو</span></h2><p>پاسخ‌ها و گفتگوهای مهمت را نگه دار و دوباره به آن‌ها برگرد.</p></div><div class="library-panel"><div class="library-head"><b>پاسخ‌های ذخیره‌شده</b><span id="savedCount">۰ مورد</span></div><div id="savedList" class="saved-list"><div class="empty-state"><span>▤</span><b>کتابخانه هنوز خالی است</b><small>از منوی هر پاسخ، گزینه ذخیره را انتخاب کن.</small></div></div></div></section>
+      <section class="tool-view hidden" id="promptsView"><div class="page-intro"><span class="eyebrow">PROMPT STUDIO</span><h2>استودیوی <span class="gradient-text">پرامپت</span></h2><p>درخواست دقیق‌تر، نتیجه بهتر. ایده‌ات را حرفه‌ای‌تر بیان کن.</p></div><div class="prompt-studio"><label for="promptIdea">می‌خواهی چه کاری انجام شود؟</label><textarea id="promptIdea" placeholder="مثلاً برای فروشگاه آنلاین لباس، برنامه بازاریابی سه‌ماهه بنویس..."></textarea><div class="prompt-options"><label>لحن<select id="promptTone"><option>حرفه‌ای و دقیق</option><option>دوستانه و ساده</option><option>خلاق و الهام‌بخش</option><option>رسمی و تخصصی</option></select></label><label>جزئیات<select id="promptDetail"><option>متعادل</option><option>کوتاه و مستقیم</option><option>کامل و مرحله‌به‌مرحله</option></select></label><button class="primary-btn" id="buildPrompt">ساخت پرامپت حرفه‌ای ✦</button></div><div class="generated-prompt hidden" id="generatedPrompt"><div class="generated-head"><b>پرامپت آماده استفاده</b><button class="text-btn" id="copyPrompt">کپی متن</button></div><p id="generatedPromptText"></p><button class="secondary-btn" id="usePrompt">استفاده در گفتگو ←</button></div></div></section>
+    </section>
+    <footer class="composer-wrap" id="composerWrap"><div class="composer-shell"><div class="attachment-strip" id="attachmentStrip"></div><div class="composer-main"><button class="composer-tool" id="attachButton" title="افزودن تصویر یا فایل">＋</button><textarea id="messageInput" rows="1" placeholder="هر چیزی که در ذهن داری اینجا بنویس…"></textarea><button class="composer-tool voice-button" id="voiceButton" title="گفتار به متن">♩</button><button class="send-button" id="sendButton" title="ارسال پیام"><span>↑</span></button></div><div class="composer-bottom"><div class="composer-hints"><span>＋ فایل و تصویر</span><span>↵ ارسال · Shift + ↵ خط جدید</span></div><div class="composer-status"><span class="status-mini"></span> پاسخ‌ها ممکن است نیاز به بررسی داشته باشند</div></div></div><div class="footer-note">NEXORA می‌تواند اشتباه کند؛ اطلاعات مهم را بررسی کن.</div></footer>
+  </main>
+</div>
+<input type="file" id="fileInput" accept="image/*,.txt,.md,.csv,.json,.pdf" multiple hidden>
+<div class="mobile-backdrop" id="mobileBackdrop"></div>
+<div class="modal-backdrop hidden" id="settingsModal"><div class="modal"><div class="modal-head"><div><span class="eyebrow">PREFERENCES</span><h3>تنظیمات فضای تو</h3></div><button class="icon-btn" data-close="settingsModal">×</button></div><div class="setting-row"><div><b>پوسته رابط کاربری</b><small>حالت روشن یا تاریک</small></div><select id="themeSelect"><option value="dark">تاریک</option><option value="light">روشن</option></select></div><div class="setting-row"><div><b>ذخیره گفتگوها</b><small>تاریخچه روی همین مرورگر نگهداری می‌شود</small></div><span class="setting-tag">فعال</span></div><div class="setting-row"><div><b>وضعیت موتور هوش مصنوعی</b><small id="apiSettingStatus">در حال بررسی…</small></div><span class="setting-tag" id="apiSettingTag">—</span></div><div class="modal-note">کلید API فقط باید روی سرور تنظیم شود؛ هرگز آن را در این صفحه یا کد مرورگر وارد نکن.</div><button class="primary-btn full-btn" data-close="settingsModal">متوجه شدم</button></div></div>
+<div class="modal-backdrop hidden" id="searchModal"><div class="modal search-modal"><div class="search-box"><span>⌕</span><input id="searchInput" placeholder="جستجو در گفتگوها…"><button class="icon-btn" data-close="searchModal">×</button></div><div id="searchResults" class="search-results"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js" defer></script>
+</body></html>

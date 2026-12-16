@@ -1,0 +1,13 @@
+{
+  "name": "NEXORA — Intelligence Studio",
+  "short_name": "NEXORA",
+  "description": "فضای هوشمند برای گفتگو، خلق، یادگیری و ساختن",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090b12",
+  "theme_color": "#090b12",
+  "icons": [{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
